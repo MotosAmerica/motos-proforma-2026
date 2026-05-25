@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motos America — Consolidated Proforma 2026–2030</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background: #f5f4f0; color: #1a1a18; padding: 2rem; font-size: 14px; }
+  .page { max-width: 1020px; margin: 0 auto; background: #fff; border-radius: 12px; border: 0.5px solid #d3d1c7; padding: 2rem 2.5rem 2.5rem; margin-bottom: 2rem; }
+  .header { margin-bottom: 1.5rem; border-bottom: 0.5px solid #d3d1c7; padding-bottom: 1.25rem; }
+  .header-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .ma-title { font-size: 20px; font-weight: 500; color: #1a1a18; margin-bottom: 3px; }
+  .ma-sub { font-size: 12px; color: #888780; margin-top: 3px; }
+  .page2-title { font-size: 16px; font-weight: 500; color: #1a1a18; margin-bottom: 3px; }
+  .confidential { font-size: 11px; color: #a32d2d; font-weight: 500; border: 0.5px solid #f09595; padding: 3px 10px; border-radius: 4px; white-space: nowrap; margin-left: 1rem; }
+  .ctrl-row { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 1.25rem; align-items: center; }
+  .ctrl-group { display: flex; gap: 4px; align-items: center; }
+  .ctrl-label { font-size: 11px; color: #888780; font-weight: 500; margin-right: 4px; white-space: nowrap; }
+  .ma-btn { padding: 5px 13px; font-size: 12px; border: 0.5px solid #b4b2a9; border-radius: 6px; background: transparent; color: #5f5e5a; cursor: pointer; transition: background 0.12s, color 0.12s; }
+  .ma-btn:hover { background: #f1efe8; color: #1a1a18; }
+  .ma-btn.active { background: #f1efe8; color: #1a1a18; border-color: #888780; font-weight: 500; }
+  .scenario-note { font-size: 11px; color: #888780; margin-bottom: 1.25rem; padding: 6px 10px; border-left: 2px solid #d3d1c7; line-height: 1.6; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 1.5rem; }
+  .kpi { background: #f5f4f0; border-radius: 8px; padding: 0.85rem 1rem; }
+  .kpi-label { font-size: 10px; color: #888780; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi-val { font-size: 20px; font-weight: 500; color: #1a1a18; }
+  .kpi-sub { font-size: 11px; color: #5f5e5a; margin-top: 2px; }
+  .neg { color: #a32d2d; }
+  .pos { color: #3b6d11; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th { font-size: 10px; font-weight: 500; color: #888780; text-align: right; padding: 6px 8px; border-bottom: 0.5px solid #d3d1c7; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+  th:first-child { text-align: left; }
+  td { padding: 6px 8px; text-align: right; border-bottom: 0.5px solid #ebe9e2; color: #1a1a18; white-space: nowrap; }
+  td:first-child { text-align: left; color: #5f5e5a; white-space: normal; }
+  tr.store-hd td { font-weight: 500; color: #1a1a18; background: #f5f4f0; border-top: 1px solid #b4b2a9; }
+  tr.store-hd td:first-child { color: #1a1a18; }
+  tr.tot-row td { font-weight: 500; border-top: 0.5px solid #b4b2a9; }
+  tr.grp-tot td { font-weight: 500; background: #f5f4f0; border-top: 1.5px solid #888780; font-size: 13px; }
+  tr.dept-hd td { font-weight: 500; color: #1a1a18; background: #f5f4f0; }
+  tr.dept-hd td:first-child { color: #1a1a18; }
+  tr.addback td { font-weight: 500; background: #EAF3DE; border-top: 0.5px solid #b4b2a9; font-size: 13px; }
+  tr.addback td:first-child { color: #3B6D11; }
+  tr.oi-row td { font-weight: 500; background: #f0f4ff; border-top: 0.5px solid #b4b2a9; }
+  tr.oi-row td:first-child { color: #0c447c; }
+  .pct { color: #888780; font-size: 11px; }
+  .muted { color: #b4b2a9; }
+  .indent { padding-left: 22px !important; }
+  .store-tag { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 3px; margin-right: 5px; font-weight: 500; }
+  .tag-cmp { background: #E6F1FB; color: #0C447C; }
+  .tag-tam { background: #EAF3DE; color: #3B6D11; }
+  .tag-tcr { background: #EEEDFE; color: #3C3489; }
+  .tag-tsm { background: #FAEEDA; color: #633806; }
+  .version-badge { font-size: 10px; color: #b4b2a9; margin-top: 2px; }
+  .footer { margin-top: 1.5rem; padding-top: 1rem; border-top: 0.5px solid #d3d1c7; display: flex; justify-content: space-between; font-size: 10px; color: #b4b2a9; }
+  .page-label { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #888780; border: 0.5px solid #d3d1c7; border-radius: 4px; padding: 2px 8px; margin-bottom: 0.5rem; }
+  .page-toggle { max-width: 1020px; margin: 0 auto 1rem; display: flex; gap: 6px; }
+  .pg-btn { padding: 7px 20px; font-size: 12px; font-weight: 500; border: 0.5px solid #b4b2a9; border-radius: 6px; background: #fff; color: #5f5e5a; cursor: pointer; transition: background 0.12s, color 0.12s; }
+  .pg-btn:hover { background: #f1efe8; color: #1a1a18; }
+  .pg-btn.active { background: #1a1a18; color: #fff; border-color: #1a1a18; }
+  .page-hidden { display: none; }
+  @media (max-width: 700px) { .kpi-grid { grid-template-columns: repeat(2,1fr); } body { padding: 1rem; } }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .page { border: none; border-radius: 0; padding: 1rem; margin-bottom: 0; page-break-after: always; }
+    .page-toggle, .ctrl-row, .ma-btn, .ctrl-label, .pg-btn { display: none; }
+    .page-hidden { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ GLOBAL CONTROLS ═══════════════════════════ -->
+<div class="page-toggle">
+  <button class="pg-btn active" data-page="page1">Page 1 — Summary</button>
+  <button class="pg-btn" data-page="page2">Page 2 — Detail</button>
+</div>
+
+<div style="max-width:1020px;margin:0 auto 1rem;">
+  <div class="ctrl-row" style="margin-bottom:0;">
+    <div class="ctrl-group">
+      <span class="ctrl-label">Scenario</span>
+      <button class="ma-btn sc-btn" data-case="low">Low</button>
+      <button class="ma-btn sc-btn active" data-case="base">Base</button>
+      <button class="ma-btn sc-btn" data-case="high">High</button>
+      <button class="ma-btn sc-btn" data-case="brand">Add'l brand</button>
+    </div>
+    <div class="ctrl-group">
+      <span class="ctrl-label">Year</span>
+      <button class="ma-btn yr-btn active" data-year="2026">2026</button>
+      <button class="ma-btn yr-btn" data-year="2027">2027</button>
+      <button class="ma-btn yr-btn" data-year="2028">2028</button>
+      <button class="ma-btn yr-btn" data-year="2029">2029</button>
+      <button class="ma-btn yr-btn" data-year="2030">2030</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ PAGE 1 — SUMMARY ═══════════════════════════ -->
+<div class="page" id="page1">
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <span class="page-label">Page 1 — Summary</span>
+        <p class="ma-title">Motos America — Consolidated Proforma</p>
+        <p class="ma-sub">CMP Portland &nbsp;·&nbsp; Tampa BMW &nbsp;·&nbsp; TCR Columbia River &nbsp;·&nbsp; TSM Santa Monica &nbsp;·&nbsp; All figures in $000s</p>
+        <p class="version-badge">Version 3.5 &nbsp;·&nbsp; Built May 2026 &nbsp;·&nbsp; Source: CMP v2 · Tampa v3 · TCR v5 · TSM v1</p>
+      </div>
+      <span class="confidential">Confidential</span>
+    </div>
+  </div>
+
+  <div id="snote" class="scenario-note"></div>
+  <div id="kpis" class="kpi-grid"></div>
+  <div id="tbl1"></div>
+
+  <div class="footer">
+    <span>Version 3.5 &nbsp;·&nbsp; May 2026 &nbsp;·&nbsp; Confidential — Motos America</span>
+    <span>See Page 2 for department detail.</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ PAGE 2 — DETAIL ═══════════════════════════ -->
+<div class="page page-hidden" id="page2">
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <span class="page-label">Page 2 — Detail</span>
+        <p class="page2-title">Motos America — Department Detail</p>
+        <p class="ma-sub">CMP Portland &nbsp;·&nbsp; Tampa BMW &nbsp;·&nbsp; TCR Columbia River &nbsp;·&nbsp; TSM Santa Monica &nbsp;·&nbsp; All figures in $000s</p>
+        <p class="version-badge">Version 3.5 &nbsp;·&nbsp; Built May 2026 &nbsp;·&nbsp; Scenario and year controlled by Page 1 selectors above</p>
+      </div>
+      <span class="confidential">Confidential</span>
+    </div>
+  </div>
+
+  <div id="tbl2"></div>
+
+  <div class="footer">
+    <span>Version 3.5 &nbsp;·&nbsp; May 2026 &nbsp;·&nbsp; Confidential — Motos America</span>
+    <span>Pack and management fees embedded in store-level gross margins. Corporate add-back eliminates intercompany at group level.</span>
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────────────────────────
+// DATA — all values in $000s
+// Sources: CMP Portland v2, Tampa BMW v3, TCR v5, TSM v1
+// Each store entry: newU, usedU, totalRev, totalGP, ebitda, otherIncome
+// Department detail: newRev, usedRev, svcRev, paaRev, fiRev (revenue)
+//                    newGP, usedGP, svcGP, paaGP, fiGP (gross profit)
+// ─────────────────────────────────────────────────────────────────
+const D = {
+
+  // ══════════════════════════════════════════════════════════════
+  // LOW
+  // ══════════════════════════════════════════════════════════════
+  low: {
+    2026: {
+      // CMP: Low = 2025 actuals held flat. newU:295, usedU:142 (48% used/new rate)
+      cmp:  { newU:295, usedU:142, totalRev:11332, totalGP:2797, ebitda:-79,  otherIncome:339,
+              newRev:5947, usedRev:1482, svcRev:1243, paaRev:2000, fiRev:220,
+              newGP:548,  usedGP:214,  svcGP:924,  paaGP:632,  fiGP:220  },
+      // Tampa: Low = 2026 YTD annualized (174 new). usedU ~161 (93% of new)
+      tam:  { newU:174, usedU:161, totalRev:9070,  totalGP:2036, ebitda:77,   otherIncome:310,
+              newRev:4524, usedRev:2092, svcRev:699,  paaRev:1378, fiRev:174,
+              newGP:561,  usedGP:247,  svcGP:504,  paaGP:411,  fiGP:174  },
+      // TCR: Low = 147 new, 63 used (43% of new)
+      tcr:  { newU:147, usedU:63,  totalRev:3478,  totalGP:857,  ebitda:-281, otherIncome:144,
+              newRev:1838, usedRev:295,  svcRev:315,  paaRev:493,  fiRev:88,
+              newGP:184,  usedGP:59,   svcGP:230,  paaGP:162,  fiGP:88   },
+      // TSM: Low = 145 new, 128 used (88% of new)
+      tsm:  { newU:145, usedU:128, totalRev:3946,  totalGP:871,  ebitda:-458, otherIncome:55,
+              newRev:1871, usedRev:1088, svcRev:300,  paaRev:491,  fiRev:100,
+              newGP:181,  usedGP:207,  svcGP:215,  paaGP:147,  fiGP:100  },
+    },
+    2027: {
+      cmp:  { newU:301, usedU:144, totalRev:11572, totalGP:2736, ebitda:-140, otherIncome:351,
+              newRev:6056, usedRev:1530, svcRev:1283, paaRev:2052, fiRev:270,
+              newGP:558,  usedGP:220,  svcGP:950,  paaGP:648,  fiGP:270  },
+      tam:  { newU:185, usedU:181, totalRev:9999,  totalGP:2243, ebitda:187,  otherIncome:330,
+              newRev:4995, usedRev:2353, svcRev:740,  paaRev:1543, fiRev:314,
+              newGP:619,  usedGP:278,  svcGP:533,  paaGP:463,  fiGP:314  },
+      tcr:  { newU:157, usedU:67,  totalRev:3944,  totalGP:967,  ebitda:-209, otherIncome:154,
+              newRev:1964, usedRev:330,  svcRev:350,  paaRev:546,  fiRev:96,
+              newGP:196,  usedGP:66,   svcGP:254,  paaGP:179,  fiGP:96   },
+      tsm:  { newU:170, usedU:156, totalRev:5013,  totalGP:1252, ebitda:-214, otherIncome:94,
+              newRev:2320, usedRev:1373, svcRev:445,  paaRev:652,  fiRev:160,
+              newGP:225,  usedGP:292,  svcGP:311,  paaGP:209,  fiGP:160  },
+    },
+    2028: {
+      cmp:  { newU:307, usedU:147, totalRev:11830, totalGP:2785, ebitda:-118, otherIncome:364,
+              newRev:6178, usedRev:1581, svcRev:1310, paaRev:2087, fiRev:278,
+              newGP:568,  usedGP:227,  svcGP:970,  paaGP:659,  fiGP:278  },
+      tam:  { newU:189, usedU:185, totalRev:10579, totalGP:2371, ebitda:247,  otherIncome:343,
+              newRev:5270, usedRev:2495, svcRev:794,  paaRev:1664, fiRev:336,
+              newGP:653,  usedGP:294,  svcGP:572,  paaGP:499,  fiGP:336  },
+      tcr:  { newU:165, usedU:71,  totalRev:4407,  totalGP:1080, ebitda:-138, otherIncome:161,
+              newRev:2118, usedRev:357,  svcRev:378,  paaRev:588,  fiRev:104,
+              newGP:212,  usedGP:71,   svcGP:275,  paaGP:193,  fiGP:104  },
+      tsm:  { newU:179, usedU:172, totalRev:5557,  totalGP:1411, ebitda:-129, otherIncome:100,
+              newRev:2509, usedRev:1544, svcRev:510,  paaRev:719,  fiRev:200,
+              newGP:243,  usedGP:316,  svcGP:358,  paaGP:230,  fiGP:200  },
+    },
+    2029: {
+      cmp:  { newU:313, usedU:151, totalRev:12076, totalGP:2834, ebitda:-98,  otherIncome:376,
+              newRev:6300, usedRev:1638, svcRev:1337, paaRev:2123, fiRev:280,
+              newGP:578,  usedGP:234,  svcGP:990,  paaGP:672,  fiGP:280  },
+      tam:  { newU:192, usedU:188, totalRev:11186, totalGP:2500, ebitda:305,  otherIncome:357,
+              newRev:5509, usedRev:2622, svcRev:850,  paaRev:1757, fiRev:355,
+              newGP:681,  usedGP:309,  svcGP:612,  paaGP:527,  fiGP:355  },
+      tcr:  { newU:173, usedU:74,  totalRev:4918,  totalGP:1207, ebitda:-56,  otherIncome:169,
+              newRev:2274, usedRev:380,  svcRev:407,  paaRev:634,  fiRev:112,
+              newGP:227,  usedGP:76,   svcGP:296,  paaGP:208,  fiGP:112  },
+      tsm:  { newU:187, usedU:187, totalRev:6135,  totalGP:1587, ebitda:-30,  otherIncome:107,
+              newRev:2714, usedRev:1712, svcRev:584,  paaRev:787,  fiRev:249,
+              newGP:263,  usedGP:339,  svcGP:408,  paaGP:252,  fiGP:249  },
+    },
+    2030: {
+      cmp:  { newU:319, usedU:155, totalRev:12325, totalGP:2882, ebitda:-76,  otherIncome:389,
+              newRev:6426, usedRev:1697, svcRev:1364, paaRev:2160, fiRev:285,
+              newGP:590,  usedGP:243,  svcGP:1011, paaGP:681,  fiGP:285  },
+      tam:  { newU:200, usedU:196, totalRev:12230, totalGP:2660, ebitda:321,  otherIncome:357,
+              newRev:5980, usedRev:2800, svcRev:910,  paaRev:1800, fiRev:371,
+              newGP:741,  usedGP:330,  svcGP:655,  paaGP:540,  fiGP:371  },
+      tcr:  { newU:182, usedU:78,  totalRev:5484,  totalGP:1349, ebitda:38,   otherIncome:178,
+              newRev:2446, usedRev:409,  svcRev:438,  paaRev:682,  fiRev:121,
+              newGP:244,  usedGP:82,   svcGP:318,  paaGP:224,  fiGP:121  },
+      tsm:  { newU:192, usedU:192, totalRev:6559,  totalGP:1740, ebitda:64,   otherIncome:112,
+              newRev:2865, usedRev:1877, svcRev:680,  paaRev:870,  fiRev:358,
+              newGP:278,  usedGP:358,  svcGP:476,  paaGP:265,  fiGP:358  },
+    },
+  },
+
+  // ══════════════════════════════════════════════════════════════
+  // BASE
+  // ══════════════════════════════════════════════════════════════
+  base: {
+    2026: {
+      // CMP: Base = 2026 run rate. newU:303, usedU:153 (50.4% of new). From dashboard.
+      cmp:  { newU:303, usedU:153, totalRev:12401, totalGP:3268, ebitda:254,  otherIncome:376,
+              newRev:6601, usedRev:1683, svcRev:1365, paaRev:2227, fiRev:279,
+              newGP:672,  usedGP:435,  svcGP:1032, paaGP:707,  fiGP:279  },
+      // Tampa: Base = 185 new, 181 used (97.8% of new). From dashboard.
+      tam:  { newU:185, usedU:181, totalRev:9981,  totalGP:2230, ebitda:177,  otherIncome:330,
+              newRev:4995, usedRev:2353, svcRev:780,  paaRev:1547, fiRev:308,
+              newGP:619,  usedGP:278,  svcGP:561,  paaGP:464,  fiGP:308  },
+      // TCR: Base = 160 new, 80 used (50% of new). From dashboard.
+      tcr:  { newU:160, usedU:80,  totalRev:3877,  totalGP:984,  ebitda:-176, otherIncome:157,
+              newRev:2080, usedRev:553,  svcRev:369,  paaRev:543,  fiRev:116,
+              newGP:229,  usedGP:110,  svcGP:277,  paaGP:179,  fiGP:116  },
+      // TSM: Base = 170 new, 156 used (92% of new). From dashboard.
+      tsm:  { newU:170, usedU:156, totalRev:4888,  totalGP:1215, ebitda:-213, otherIncome:94,
+              newRev:2253, usedRev:1373, svcRev:391,  paaRev:536,  fiRev:160,
+              newGP:225,  usedGP:291,  svcGP:276,  paaGP:176,  fiGP:160  },
+    },
+    2027: {
+      // CMP: Base = 318 new, 168 used. From dashboard.
+      cmp:  { newU:318, usedU:168, totalRev:13239, totalGP:3380, ebitda:323,  otherIncome:402,
+              newRev:6951, usedRev:1859, svcRev:1625, paaRev:2659, fiRev:363,
+              newGP:712,  usedGP:353,  svcGP:1203, paaGP:798,  fiGP:363  },
+      // Tampa: 189 new, 185 used. From dashboard.
+      tam:  { newU:189, usedU:185, totalRev:10560, totalGP:2357, ebitda:237,  otherIncome:343,
+              newRev:5354, usedRev:2513, svcRev:802,  paaRev:1574, fiRev:317,
+              newGP:663,  usedGP:296,  svcGP:598,  paaGP:483,  fiGP:317  },
+      // TCR: 168 new, 99 used. From dashboard.
+      tcr:  { newU:168, usedU:99,  totalRev:4348,  totalGP:1107, ebitda:-96,  otherIncome:165,
+              newRev:2217, usedRev:858,  svcRev:423,  paaRev:644,  fiRev:170,
+              newGP:244,  usedGP:168,  svcGP:305,  paaGP:219,  fiGP:170  },
+      // TSM: 179 new, 172 used. From dashboard.
+      tsm:  { newU:179, usedU:172, totalRev:5417,  totalGP:1377, ebitda:-124, otherIncome:100,
+              newRev:2436, usedRev:1544, svcRev:519,  paaRev:715,  fiRev:199,
+              newGP:244,  usedGP:326,  svcGP:373,  paaGP:234,  fiGP:199  },
+    },
+    2028: {
+      // CMP: 334 new, 183 used. From dashboard.
+      cmp:  { newU:334, usedU:183, totalRev:14160, totalGP:3630, ebitda:497,  otherIncome:431,
+              newRev:7428, usedRev:2013, svcRev:1707, paaRev:2901, fiRev:401,
+              newGP:760,  usedGP:382,  svcGP:1263, paaGP:870,  fiGP:401  },
+      // Tampa: 192 new, 188 used. From dashboard.
+      tam:  { newU:192, usedU:188, totalRev:11173, totalGP:2491, ebitda:300,  otherIncome:357,
+              newRev:5665, usedRev:2659, svcRev:849,  paaRev:1664, fiRev:336,
+              newGP:701,  usedGP:314,  svcGP:633,  paaGP:507,  fiGP:336  },
+      // TCR: 176 new, 106 used (60% of new). From dashboard.
+      tcr:  { newU:176, usedU:106, totalRev:4870,  totalGP:1244, ebitda:-4,   otherIncome:173,
+              newRev:2336, usedRev:1095, svcRev:441,  paaRev:712,  fiRev:212,
+              newGP:257,  usedGP:214,  svcGP:317,  paaGP:238,  fiGP:212  },
+      // TSM: 187 new, 187 used. From dashboard.
+      tsm:  { newU:187, usedU:187, totalRev:5980,  totalGP:1548, ebitda:-29,  otherIncome:107,
+              newRev:2635, usedRev:1712, svcRev:598,  paaRev:787,  fiRev:249,
+              newGP:264,  usedGP:352,  svcGP:430,  paaGP:257,  fiGP:249  },
+    },
+    2029: {
+      // CMP: 350 new, 202 used. From dashboard.
+      cmp:  { newU:350, usedU:202, totalRev:15125, totalGP:3897, ebitda:685,  otherIncome:461,
+              newRev:7972, usedRev:2222, svcRev:1792, paaRev:3185, fiRev:445,
+              newGP:815,  usedGP:422,  svcGP:1326, paaGP:956,  fiGP:445  },
+      // Tampa: 196 new, 192 used. From dashboard.
+      tam:  { newU:196, usedU:192, totalRev:11794, totalGP:2613, ebitda:349,  otherIncome:372,
+              newRev:5980, usedRev:2807, svcRev:896,  paaRev:1757, fiRev:355,
+              newGP:740,  usedGP:331,  svcGP:664,  paaGP:527,  fiGP:355  },
+      // TCR: 185 new, 111 used (60% of new). From dashboard.
+      tcr:  { newU:185, usedU:111, totalRev:5447,  totalGP:1398, ebitda:99,   otherIncome:182,
+              newRev:2509, usedRev:1174, svcRev:458,  paaRev:766,  fiRev:257,
+              newGP:276,  usedGP:236,  svcGP:330,  paaGP:257,  fiGP:257  },
+      // TSM: 192 new, 192 used. From dashboard.
+      tsm:  { newU:192, usedU:192, totalRev:6388,  totalGP:1695, ebitda:61,   otherIncome:112,
+              newRev:2781, usedRev:1793, svcRev:688,  paaRev:827,  fiRev:298,
+              newGP:278,  usedGP:354,  svcGP:495,  paaGP:269,  fiGP:298  },
+    },
+    2030: {
+      // CMP: 368 new, 226 used. From dashboard.
+      cmp:  { newU:368, usedU:226, totalRev:16212, totalGP:4195, ebitda:901,  otherIncome:494,
+              newRev:8544, usedRev:2486, svcRev:1882, paaRev:3549, fiRev:499,
+              newGP:873,  usedGP:472,  svcGP:1392, paaGP:1065, fiGP:499  },
+      // Tampa: 204 new, 200 used. Estimated from monthly 2030.
+      tam:  { newU:204, usedU:200, totalRev:12480, totalGP:2741, ebitda:393,  otherIncome:364,
+              newRev:6520, usedRev:3041, svcRev:977,  paaRev:1836, fiRev:386,
+              newGP:808,  usedGP:361,  svcGP:710,  paaGP:551,  fiGP:386  },
+      // TCR: 194 new, 117 used. From dashboard.
+      tcr:  { newU:194, usedU:117, totalRev:6086,  totalGP:1571, ebitda:217,  otherIncome:191,
+              newRev:2634, usedRev:762,  svcRev:477,  paaRev:869,  fiRev:315,
+              newGP:290,  usedGP:153,  svcGP:343,  paaGP:282,  fiGP:315  },
+      // TSM: 197 new, 197 used. From dashboard.
+      tsm:  { newU:197, usedU:197, totalRev:6832,  totalGP:1862, ebitda:167,  otherIncome:117,
+              newRev:2937, usedRev:1877, svcRev:792,  paaRev:870,  fiRev:358,
+              newGP:294,  usedGP:357,  svcGP:570,  paaGP:283,  fiGP:358  },
+    },
+  },
+
+  // ══════════════════════════════════════════════════════════════
+  // HIGH
+  // ══════════════════════════════════════════════════════════════
+  high: {
+    2026: {
+      // CMP High: 318 new, 165 used (51.8% of new). From dashboard.
+      cmp:  { newU:318, usedU:165, totalRev:13445, totalGP:3683, ebitda:631,  otherIncome:413,
+              newRev:7476, usedRev:1899, svcRev:1380, paaRev:2367, fiRev:333,
+              newGP:824,  usedGP:311,  svcGP:1088, paaGP:746,  fiGP:333  },
+      // Tampa High: 200 new, 196 used (97.8%). From dashboard.
+      tam:  { newU:200, usedU:196, totalRev:10727, totalGP:2398, ebitda:308,  otherIncome:357,
+              newRev:5400, usedRev:2548, svcRev:817,  paaRev:1607, fiRev:319,
+              newGP:702,  usedGP:300,  svcGP:588,  paaGP:482,  fiGP:319  },
+      // TCR High: 173 new, 99 used (57% of new). From dashboard.
+      tcr:  { newU:173, usedU:99,  totalRev:4297,  totalGP:1124, ebitda:-59,  otherIncome:170,
+              newRev:2336, usedRev:598,  svcRev:328,  paaRev:651,  fiRev:110,
+              newGP:280,  usedGP:147,  svcGP:249,  paaGP:214,  fiGP:110  },
+      // TSM High: 176 new, 165 used (94% of new). From dashboard.
+      tsm:  { newU:176, usedU:165, totalRev:5329,  totalGP:1396, ebitda:-108, otherIncome:102,
+              newRev:2376, usedRev:1518, svcRev:492,  paaRev:750,  fiRev:192,
+              newGP:261,  usedGP:332,  svcGP:354,  paaGP:255,  fiGP:192  },
+    },
+    2027: {
+      // CMP High: 331 new, 185 used. From dashboard.
+      cmp:  { newU:331, usedU:185, totalRev:14390, totalGP:3834, ebitda:620,  otherIncome:443,
+              newRev:7817, usedRev:2088, svcRev:1540, paaRev:2598, fiRev:482,
+              newGP:855,  usedGP:370,  svcGP:1165, paaGP:818,  fiGP:482  },
+      // Tampa High: 200 new, 196 used. From dashboard.
+      tam:  { newU:200, usedU:196, totalRev:11549, totalGP:2544, ebitda:385,  otherIncome:371,
+              newRev:5723, usedRev:2695, svcRev:900,  paaRev:1787, fiRev:394,
+              newGP:760,  usedGP:323,  svcGP:668,  paaGP:537,  fiGP:394  },
+      // TCR High: 166 new, 100 used. From dashboard.
+      tcr:  { newU:166, usedU:100, totalRev:4462,  totalGP:1192, ebitda:-30,  otherIncome:163,
+              newRev:2208, usedRev:591,  svcRev:386,  paaRev:652,  fiRev:172,
+              newGP:265,  usedGP:148,  svcGP:280,  paaGP:216,  fiGP:172  },
+      // TSM High: 194 new, 194 used. From dashboard.
+      tsm:  { newU:194, usedU:194, totalRev:5969,  totalGP:1527, ebitda:-58,  otherIncome:111,
+              newRev:2642, usedRev:1775, svcRev:525,  paaRev:806,  fiRev:220,
+              newGP:264,  usedGP:382,  svcGP:383,  paaGP:274,  fiGP:220  },
+    },
+    2028: {
+      // CMP High: 351 new, 212 used. From dashboard.
+      cmp:  { newU:351, usedU:212, totalRev:15715, totalGP:4201, ebitda:769,  otherIncome:484,
+              newRev:8538, usedRev:2393, svcRev:1664, paaRev:2901, fiRev:573,
+              newGP:960,  usedGP:424,  svcGP:1314, paaGP:908,  fiGP:573  },
+      // Tampa High: 204 new, 200 used. From dashboard.
+      tam:  { newU:204, usedU:200, totalRev:12192, totalGP:2669, ebitda:438,  otherIncome:386,
+              newRev:6095, usedRev:2880, svcRev:959,  paaRev:1920, fiRev:422,
+              newGP:806,  usedGP:340,  svcGP:720,  paaGP:576,  fiGP:422  },
+      // TCR High: 175 new, 105 used. From dashboard.
+      tcr:  { newU:175, usedU:105, totalRev:5005,  totalGP:1345, ebitda:74,   otherIncome:171,
+              newRev:2375, usedRev:622,  svcRev:413,  paaRev:733,  fiRev:202,
+              newGP:285,  usedGP:155,  svcGP:299,  paaGP:235,  fiGP:202  },
+      // TSM High: 213 new, 213 used. From dashboard.
+      tsm:  { newU:213, usedU:213, totalRev:6777,  totalGP:1749, ebitda:64,   otherIncome:124,
+              newRev:2994, usedRev:1988, svcRev:604,  paaRev:908,  fiRev:283,
+              newGP:299,  usedGP:412,  svcGP:441,  paaGP:309,  fiGP:283  },
+    },
+    2029: {
+      // CMP High: 362 new, 234 used. From dashboard.
+      cmp:  { newU:362, usedU:234, totalRev:16735, totalGP:4521, ebitda:859,  otherIncome:514,
+              newRev:9209, usedRev:2648, svcRev:1759, paaRev:3051, fiRev:640,
+              newGP:1011, usedGP:469,  svcGP:1383, paaGP:975,  fiGP:640  },
+      // Tampa High: 208 new, 204 used. From dashboard.
+      tam:  { newU:208, usedU:204, totalRev:12861, totalGP:2793, ebitda:486,  otherIncome:402,
+              newRev:6515, usedRev:3062, svcRev:1026, paaRev:2068, fiRev:451,
+              newGP:860,  usedGP:360,  svcGP:767,  paaGP:620,  fiGP:451  },
+      // TCR High: 183 new, 110 used. From dashboard.
+      tcr:  { newU:183, usedU:110, totalRev:5608,  totalGP:1518, ebitda:193,  otherIncome:180,
+              newRev:2541, usedRev:659,  svcRev:444,  paaRev:808,  fiRev:235,
+              newGP:305,  usedGP:165,  svcGP:322,  paaGP:264,  fiGP:235  },
+      // TSM High: 224 new, 224 used. From dashboard.
+      tsm:  { newU:224, usedU:224, totalRev:7392,  totalGP:1943, ebitda:181,  otherIncome:133,
+              newRev:3238, usedRev:2133, svcRev:696,  paaRev:978,  fiRev:348,
+              newGP:324,  usedGP:427,  svcGP:508,  paaGP:333,  fiGP:348  },
+    },
+    2030: {
+      // CMP High: 374 new, 257 used. From dashboard.
+      cmp:  { newU:374, usedU:257, totalRev:17869, totalGP:4879, ebitda:965,  otherIncome:547,
+              newRev:10003, usedRev:2931, svcRev:1854, paaRev:3224, fiRev:706,
+              newGP:1098, usedGP:518,  svcGP:1457, paaGP:1025, fiGP:706  },
+      // Tampa High: 212 new, 208 used (estimated from rolling model).
+      tam:  { newU:212, usedU:208, totalRev:13062, totalGP:2878, ebitda:515,  otherIncome:379,
+              newRev:6896, usedRev:3237, svcRev:1100, paaRev:2222, fiRev:483,
+              newGP:924,  usedGP:382,  svcGP:823,  paaGP:667,  fiGP:483  },
+      // TCR High: 193 new, 116 used. From dashboard.
+      tcr:  { newU:193, usedU:116, totalRev:6275,  totalGP:1711, ebitda:327,  otherIncome:189,
+              newRev:2723, usedRev:714,  svcRev:478,  paaRev:907,  fiRev:275,
+              newGP:327,  usedGP:178,  svcGP:346,  paaGP:291,  fiGP:275  },
+      // TSM High: 235 new, 235 used. From dashboard.
+      tsm:  { newU:235, usedU:235, totalRev:8064,  totalGP:2166, ebitda:318,  otherIncome:143,
+              newRev:3501, usedRev:2282, svcRev:801,  paaRev:1052, fiRev:427,
+              newGP:350,  usedGP:441,  svcGP:585,  paaGP:358,  fiGP:427  },
+    },
+  },
+
+  // ══════════════════════════════════════════════════════════════
+  // ADD'L BRAND
+  // ══════════════════════════════════════════════════════════════
+  brand: {
+    2026: {
+      // CMP 3Brand 2026 = High (no 3rd brand yet, launches 2027)
+      cmp:  { newU:318, usedU:165, totalRev:13445, totalGP:3683, ebitda:577,  otherIncome:413,
+              newRev:7476, usedRev:1899, svcRev:1380, paaRev:2367, fiRev:333,
+              newGP:824,  usedGP:311,  svcGP:1088, paaGP:746,  fiGP:333  },
+      // Tampa: same as Base (space constrained, no add'l brand)
+      tam:  { newU:185, usedU:181, totalRev:9981,  totalGP:2230, ebitda:177,  otherIncome:330,
+              newRev:4995, usedRev:2353, svcRev:780,  paaRev:1547, fiRev:308,
+              newGP:619,  usedGP:278,  svcGP:561,  paaGP:464,  fiGP:308  },
+      // TCR 2nd Brand 2026: 200 new (160 Triumph + 40 2nd brand partial yr), 100 used, 300 total
+      tcr:  { newU:200, usedU:100, totalRev:5337,  totalGP:1316, ebitda:-101, otherIncome:157,
+              newRev:3026, usedRev:793,  svcRev:546,  paaRev:791,  fiRev:165,
+              newGP:343,  usedGP:198,  svcGP:383,  paaGP:242,  fiGP:165  },
+      // TSM 2nd Brand 2026 = High (2nd brand launches 2027)
+      tsm:  { newU:176, usedU:165, totalRev:5329,  totalGP:1384, ebitda:-120, otherIncome:102,
+              newRev:2376, usedRev:1518, svcRev:492,  paaRev:750,  fiRev:192,
+              newGP:261,  usedGP:332,  svcGP:354,  paaGP:255,  fiGP:192  },
+    },
+    2027: {
+      // CMP 3Brand 2027: Base Triumph/BMW + 3rd brand (80 new). newU:398, usedU:213
+      cmp:  { newU:398, usedU:213, totalRev:16704, totalGP:4323, ebitda:690,  otherIncome:422,
+              newRev:9118, usedRev:2471, svcRev:1820, paaRev:2964, fiRev:512,
+              newGP:1003, usedGP:509,  svcGP:1356, paaGP:988,  fiGP:512  },
+      // Tampa: same as Base
+      tam:  { newU:189, usedU:185, totalRev:10560, totalGP:2357, ebitda:237,  otherIncome:343,
+              newRev:5354, usedRev:2513, svcRev:802,  paaRev:1574, fiRev:317,
+              newGP:663,  usedGP:296,  svcGP:598,  paaGP:483,  fiGP:317  },
+      // TCR 2nd Brand 2027: 248 new (168 Triumph + 80 2nd brand), 121 used, 389 total
+      tcr:  { newU:248, usedU:121, totalRev:7273,  totalGP:1775, ebitda:57,   otherIncome:165,
+              newRev:4408, usedRev:1074, svcRev:796,  paaRev:1224, fiRev:338,
+              newGP:502,  usedGP:217,  svcGP:551,  paaGP:422,  fiGP:338  },
+      // TSM 2nd Brand 2027: 279 new (179 Triumph + 100 2nd brand), 222 used (172+50), 501 total
+      tsm:  { newU:279, usedU:222, totalRev:9119,  totalGP:2300, ebitda:97,   otherIncome:100,
+              newRev:4636, usedRev:2144, svcRev:929,  paaRev:1119, fiRev:292,
+              newGP:486,  usedGP:453,  svcGP:668,  paaGP:368,  fiGP:292  },
+    },
+    2028: {
+      // CMP 3Brand 2028: 424 new, 245 used, 669 total
+      cmp:  { newU:424, usedU:245, totalRev:18155, totalGP:4693, ebitda:812,  otherIncome:452,
+              newRev:9944, usedRev:2699, svcRev:1969, paaRev:3201, fiRev:575,
+              newGP:1098, usedGP:555,  svcGP:1467, paaGP:1065, fiGP:575  },
+      // Tampa: same as Base
+      tam:  { newU:192, usedU:188, totalRev:11173, totalGP:2491, ebitda:300,  otherIncome:357,
+              newRev:5665, usedRev:2659, svcRev:849,  paaRev:1664, fiRev:336,
+              newGP:701,  usedGP:314,  svcGP:633,  paaGP:481,  fiGP:336  },
+      // TCR 2nd Brand 2028: 266 new (176 Triumph + 90 2nd brand), 124 used (100+24 est), 435 total (300+135)
+      tcr:  { newU:266, usedU:135, totalRev:8167,  totalGP:2002, ebitda:171,  otherIncome:173,
+              newRev:4746, usedRev:1199, svcRev:882,  paaRev:1374, fiRev:390,
+              newGP:556,  usedGP:248,  svcGP:610,  paaGP:469,  fiGP:390  },
+      // TSM 2nd Brand 2028: 307 new (187+120), 247 used (187+60), 554 total
+      tsm:  { newU:307, usedU:247, totalRev:10489, totalGP:2679, ebitda:270,  otherIncome:107,
+              newRev:5073, usedRev:2446, svcRev:1062, paaRev:1276, fiRev:378,
+              newGP:565,  usedGP:499,  svcGP:771,  paaGP:423,  fiGP:378  },
+    },
+    2029: {
+      // CMP 3Brand 2029: 450 new, 281 used, 731 total
+      cmp:  { newU:450, usedU:281, totalRev:19703, totalGP:5093, ebitda:942,  otherIncome:483,
+              newRev:10767, usedRev:2984, svcRev:2094, paaRev:3418, fiRev:648,
+              newGP:1189, usedGP:613,  svcGP:1566, paaGP:1153, fiGP:648  },
+      // Tampa: same as Base
+      tam:  { newU:196, usedU:192, totalRev:11794, totalGP:2613, ebitda:349,  otherIncome:372,
+              newRev:5980, usedRev:2807, svcRev:896,  paaRev:1757, fiRev:355,
+              newGP:740,  usedGP:331,  svcGP:664,  paaGP:527,  fiGP:355  },
+      // TCR 2nd Brand 2029: 285 new (185+100), 148 used, 483 total
+      tcr:  { newU:285, usedU:148, totalRev:9118,  totalGP:2248, ebitda:298,  otherIncome:182,
+              newRev:5186, usedRev:1326, svcRev:964,  paaRev:1487, fiRev:453,
+              newGP:611,  usedGP:278,  svcGP:668,  paaGP:510,  fiGP:453  },
+      // TSM 2nd Brand 2029: 332 new (192+140), 262 used (192+70), 594 total
+      tsm:  { newU:332, usedU:262, totalRev:11619, totalGP:2965, ebitda:364,  otherIncome:112,
+              newRev:5482, usedRev:2667, svcRev:1175, paaRev:1410, fiRev:474,
+              newGP:644,  usedGP:558,  svcGP:864,  paaGP:472,  fiGP:474  },
+    },
+    2030: {
+      // CMP 3Brand 2030: 468 new, 317 used, 785 total
+      cmp:  { newU:468, usedU:317, totalRev:21047, totalGP:5455, ebitda:1052, otherIncome:518,
+              newRev:11448, usedRev:3265, svcRev:2202, paaRev:3624, fiRev:738,
+              newGP:1257, usedGP:669,  svcGP:1647, paaGP:1215, fiGP:738  },
+      // Tampa: same as Base
+      tam:  { newU:204, usedU:200, totalRev:12480, totalGP:2741, ebitda:393,  otherIncome:364,
+              newRev:6520, usedRev:3041, svcRev:977,  paaRev:1836, fiRev:386,
+              newGP:808,  usedGP:361,  svcGP:710,  paaGP:551,  fiGP:386  },
+      // TCR 2nd Brand 2030: 304 new (194+110), 139 used (117+22 est), 535 total
+      tcr:  { newU:304, usedU:168, totalRev:10129, totalGP:2510, ebitda:439,  otherIncome:191,
+              newRev:5644, usedRev:1449, svcRev:1038, paaRev:1603, fiRev:504,
+              newGP:643,  usedGP:307,  svcGP:718,  paaGP:547,  fiGP:504  },
+      // TSM 2nd Brand 2030: 352 new (197+155), 277 used (197+78 est), 627 total
+      tsm:  { newU:352, usedU:277, totalRev:12642, totalGP:3249, ebitda:472,  otherIncome:117,
+              newRev:5881, usedRev:2870, svcRev:1297, paaRev:1528, fiRev:586,
+              newGP:716,  usedGP:615,  svcGP:957,  paaGP:517,  fiGP:586  },
+    },
+  },
+};
+
+const stores = ['cmp','tam','tcr','tsm'];
+const sName  = { cmp:'CMP Portland', tam:'Tampa BMW', tcr:'TCR Columbia River', tsm:'TSM Santa Monica' };
+const sTag   = { cmp:'tag-cmp', tam:'tag-tam', tcr:'tag-tcr', tsm:'tag-tsm' };
+const sBrand = { cmp:'BMW Motorrad + Triumph', tam:'BMW Motorrad', tcr:'Triumph', tsm:'Triumph' };
+const notes  = {
+  low:   'Low: CMP — 2025 actuals held flat (295 new) · Tampa — 2026 YTD annualized at 39% seasonal weight (174 new) · TCR — 147 new (2025 actual ×0.98) · TSM — 145 new (2025 pace held flat). Conservative floor — worst case is we repeat the most recent comparable period.',
+  base:  'Base: CMP — 2026 run rate extrapolated (303 new) · Tampa — 185 new (2025 actual), +4%/yr from 2027 · TCR — 160 new (original store proforma; OEM market objective) · TSM — 170 new (OEM minimum + Q1 2026 trend). Primary planning baseline.',
+  high:  'High: CMP — Base +8% unit growth · Tampa — Base ×1.04 rolling model · TCR — 173 new (Base ×1.08), +10%→+5% at 200 units · TSM — 176 new (Base +10%→+5% at 200 units). Strong execution scenario.',
+  brand: "Add'l brand: CMP — 3rd brand from 2027 (+80/90/100/100 units/yr, no incremental fixed overhead) · Tampa — Base only (facility space constrained) · TCR — 2nd brand from mid-2026 (+40 partial yr, then 120/135/150/150 full year) · TSM — 2nd brand from 2027 (+100/120/140/155 units/yr). Investment case — all brands in purpose-built facilities capable of supporting second franchise.",
+};
+
+// ─── helpers ────────────────────────────────────────────────────
+const f  = v => v == null ? '—' : Math.round(v) < 0
+  ? '('+Math.abs(Math.round(v)).toLocaleString()+')'
+  : Math.round(v).toLocaleString();
+const pf = (g,r) => r ? (Math.round(g/r*1000)/10).toFixed(1)+'%' : '';
+const sk = (yr,sc,k) => stores.reduce((a,s) => a + (D[sc][yr][s][k] || 0), 0);
+
+let cc = 'base', cy = 2026;
+
+// ── PAGE 1: SUMMARY ──────────────────────────────────────────────
+function renderPage1() {
+  const d = D[cc][cy];
+  document.getElementById('snote').textContent = notes[cc];
+
+  const tRev  = sk(cy,cc,'totalRev');
+  const tGP   = sk(cy,cc,'totalGP');
+  const tEB   = stores.reduce((a,s) => a + d[s].ebitda, 0);
+  const tNewU = sk(cy,cc,'newU');
+  const tUsedU= sk(cy,cc,'usedU');
+  const tTotalU = tNewU + tUsedU;
+
+  // Corporate add-back: $550 per TOTAL unit (new + used)
+  const tAddback = tTotalU * 0.550;
+  const tAdjEB   = tEB + tAddback;
+
+  document.getElementById('kpis').innerHTML = `
+    <div class="kpi"><div class="kpi-label">Group revenue</div><div class="kpi-val">$${(Math.round(tRev/100)/10).toFixed(1)}M</div><div class="kpi-sub">all 4 stores</div></div>
+    <div class="kpi"><div class="kpi-label">Group gross profit</div><div class="kpi-val">$${(Math.round(tGP/100)/10).toFixed(1)}M</div><div class="kpi-sub">${pf(tGP,tRev)} margin</div></div>
+    <div class="kpi"><div class="kpi-label">Group EBITDA</div><div class="kpi-val ${tEB<0?'neg':'pos'}">${tEB<0?'($'+Math.abs(Math.round(tEB)).toLocaleString()+')':'$'+Math.round(tEB).toLocaleString()}</div><div class="kpi-sub">${pf(tEB,tRev)} margin</div></div>
+    <div class="kpi"><div class="kpi-label">Adjusted EBITDA</div><div class="kpi-val ${tAdjEB<0?'neg':'pos'}">${tAdjEB<0?'($'+Math.abs(Math.round(tAdjEB)).toLocaleString()+')':'$'+Math.round(tAdjEB).toLocaleString()}</div><div class="kpi-sub">${pf(tAdjEB,tRev)} margin</div></div>
+    <div class="kpi"><div class="kpi-label">Total new units</div><div class="kpi-val">${tNewU.toLocaleString()}</div><div class="kpi-sub">across all stores</div></div>
+    <div class="kpi"><div class="kpi-label">Total used units</div><div class="kpi-val">${tUsedU.toLocaleString()}</div><div class="kpi-sub">across all stores</div></div>
+  `;
+
+  let h = `<table><thead><tr>
+    <th style="width:36%">Store</th>
+    <th>New units</th><th>Used units</th><th>Revenue</th><th>Gross profit</th><th>EBITDA</th>
+  </tr></thead><tbody>`;
+
+  stores.forEach(s => {
+    const r = d[s].totalRev, g = d[s].totalGP, e = d[s].ebitda;
+    h += `<tr class="tot-row">
+      <td><span class="store-tag ${sTag[s]}">${s.toUpperCase()}</span>${sName[s]} <span class="pct">${sBrand[s]}</span></td>
+      <td>${d[s].newU.toLocaleString()}</td>
+      <td>${d[s].usedU.toLocaleString()}</td>
+      <td>$${f(r)}</td>
+      <td>$${f(g)} <span class="pct">${pf(g,r)}</span></td>
+      <td class="${e<0?'neg':'pos'}">$${f(e)} <span class="pct">${pf(e,r)}</span></td>
+    </tr>`;
+  });
+
+  const gRev = sk(cy,cc,'totalRev'), gGP = sk(cy,cc,'totalGP');
+  const gEB  = stores.reduce((a,s) => a + d[s].ebitda, 0);
+  const gNewU = sk(cy,cc,'newU'), gUsedU = sk(cy,cc,'usedU');
+  const gTotalU = gNewU + gUsedU;
+
+  h += `<tr class="grp-tot">
+    <td>Group consolidated</td>
+    <td>${gNewU.toLocaleString()}</td>
+    <td>${gUsedU.toLocaleString()}</td>
+    <td>$${f(gRev)}</td>
+    <td>$${f(gGP)} <span class="pct">${pf(gGP,gRev)}</span></td>
+    <td class="${gEB<0?'neg':'pos'}">$${f(gEB)} <span class="pct">${pf(gEB,gRev)}</span></td>
+  </tr>`;
+
+  // Add-back on TOTAL units (new + used)
+  const addbackAmt = gTotalU * 0.550;
+  const adjEB = gEB + addbackAmt;
+  h += `<tr class="addback">
+    <td>Corporate add-back &nbsp;<span style="font-weight:400;font-size:11px;color:#5a7a3a">Motos America Pack and Management Fees ($550/total unit · ${gTotalU.toLocaleString()} units)</span></td>
+    <td colspan="3">$${f(addbackAmt)}</td>
+    <td></td>
+    <td class="${adjEB<0?'neg':'pos'}">$${f(adjEB)} <span class="pct">${pf(adjEB,gRev)} adj.</span></td>
+  </tr></tbody></table>`;
+
+  document.getElementById('tbl1').innerHTML = h;
+}
+
+// ── PAGE 2: DETAIL ───────────────────────────────────────────────
+function renderPage2() {
+  const d = D[cc][cy];
+
+  const depts = [
+    { key:'new',  label:'New vehicles',                 uKey:'newU'  },
+    { key:'used', label:'Used vehicles',                uKey:'usedU' },
+    { key:'fi',   label:'F&I',                          uKey:null    },
+    { key:'svc',  label:'Service labor',                uKey:null    },
+    { key:'paa',  label:'Parts, apparel & accessories', uKey:null    },
+  ];
+
+  let h = `<table><thead><tr>
+    <th style="width:36%">Department / store</th>
+    <th>Units</th><th>Revenue</th><th>Gross profit</th><th>GP%</th>
+  </tr></thead><tbody>`;
+
+  depts.forEach(dept => {
+    const dRev = sk(cy,cc,dept.key+'Rev');
+    const dGP  = sk(cy,cc,dept.key+'GP');
+    const dU   = dept.uKey ? sk(cy,cc,dept.uKey) : null;
+    h += `<tr class="dept-hd">
+      <td>${dept.label}</td>
+      <td>${dU != null ? dU.toLocaleString() : '<span class="muted">—</span>'}</td>
+      <td>$${f(dRev)}</td><td>$${f(dGP)}</td><td class="pct">${pf(dGP,dRev)}</td>
+    </tr>`;
+    stores.forEach(s => {
+      const r = d[s][dept.key+'Rev'], g = d[s][dept.key+'GP'];
+      const u = dept.uKey ? d[s][dept.uKey] : null;
+      h += `<tr>
+        <td class="indent"><span class="store-tag ${sTag[s]}">${s.toUpperCase()}</span>${sName[s]} <span class="pct">${sBrand[s]}</span></td>
+        <td>${u != null ? u.toLocaleString() : '<span class="muted">—</span>'}</td>
+        <td>$${f(r)}</td><td>$${f(g)}</td><td class="pct">${pf(g,r)}</td>
+      </tr>`;
+    });
+  });
+
+  // Other Income section
+  const totalOI = stores.reduce((a,s) => a + (d[s].otherIncome || 0), 0);
+  h += `<tr class="oi-row">
+    <td>Other income &nbsp;<span style="font-weight:400;font-size:11px;color:#0c447c">OEM holdbacks (TOPS) + doc fees — not in gross profit</span></td>
+    <td><span class="muted">—</span></td><td><span class="muted">—</span></td>
+    <td>$${f(totalOI)}</td><td class="pct"></td>
+  </tr>`;
+  stores.forEach(s => {
+    const oi = d[s].otherIncome || 0;
+    h += `<tr>
+      <td class="indent"><span class="store-tag ${sTag[s]}">${s.toUpperCase()}</span>${sName[s]} <span class="pct">${sBrand[s]}</span></td>
+      <td><span class="muted">—</span></td><td><span class="muted">—</span></td>
+      <td>$${f(oi)}</td><td class="pct"></td>
+    </tr>`;
+  });
+
+  // Store totals section
+  h += `<tr class="store-hd"><td>Store totals</td><td>Total units</td><td>Revenue</td><td>Gross profit</td><td>EBITDA</td></tr>`;
+  stores.forEach(s => {
+    const r = d[s].totalRev, g = d[s].totalGP, e = d[s].ebitda;
+    h += `<tr class="tot-row">
+      <td><span class="store-tag ${sTag[s]}">${s.toUpperCase()}</span>${sName[s]}</td>
+      <td>${(d[s].newU + d[s].usedU).toLocaleString()}</td>
+      <td>$${f(r)}</td>
+      <td>$${f(g)} <span class="pct">${pf(g,r)}</span></td>
+      <td class="${e<0?'neg':'pos'}">$${f(e)} <span class="pct">${pf(e,r)}</span></td>
+    </tr>`;
+  });
+
+  const gRev = sk(cy,cc,'totalRev'), gGP = sk(cy,cc,'totalGP');
+  const gEB  = stores.reduce((a,s) => a + d[s].ebitda, 0);
+  const gNewU = sk(cy,cc,'newU'), gUsedU = sk(cy,cc,'usedU');
+  const gTotalU = gNewU + gUsedU;
+
+  h += `<tr class="grp-tot">
+    <td>Group consolidated</td>
+    <td>${gTotalU.toLocaleString()}</td>
+    <td>$${f(gRev)}</td>
+    <td>$${f(gGP)} <span class="pct">${pf(gGP,gRev)}</span></td>
+    <td class="${gEB<0?'neg':'pos'}">$${f(gEB)} <span class="pct">${pf(gEB,gRev)}</span></td>
+  </tr>`;
+
+  // Add-back on TOTAL units (new + used)
+  const addbackAmt2 = gTotalU * 0.550;
+  const adjEB = gEB + addbackAmt2;
+  h += `<tr class="addback">
+    <td>Corporate add-back &nbsp;<span style="font-weight:400;font-size:11px;color:#5a7a3a">Motos America Pack and Management Fees ($550/total unit · ${gTotalU.toLocaleString()} units)</span></td>
+    <td colspan="2">$${f(addbackAmt2)}</td>
+    <td></td>
+    <td class="${adjEB<0?'neg':'pos'}">$${f(adjEB)} <span class="pct">${pf(adjEB,gRev)} adj.</span></td>
+  </tr></tbody></table>`;
+
+  document.getElementById('tbl2').innerHTML = h;
+}
+
+function render() {
+  renderPage1();
+  renderPage2();
+}
+
+document.querySelectorAll('.sc-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.sc-btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); cc = b.dataset.case; render();
+}));
+document.querySelectorAll('.yr-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.yr-btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); cy = parseInt(b.dataset.year); render();
+}));
+document.querySelectorAll('.pg-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.pg-btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  const target = b.dataset.page;
+  document.querySelectorAll('.page').forEach(p => {
+    p.id === target ? p.classList.remove('page-hidden') : p.classList.add('page-hidden');
+  });
+}));
+
+render();
+</script>
+</body>
+</html>
